@@ -7,8 +7,7 @@ MiniMax-H3 Ref2VA 的三项实验性缓存补丁：请求间 KV 池/拼接缓冲
 - **适配目标**：[ccbethebest/vllm-omni-1112 @ 7f2904b95f0025f11e90be14d9fa4c3094fd8901](https://github.com/ccbethebest/vllm-omni-1112/commit/7f2904b95f0025f11e90be14d9fa4c3094fd8901)。这是本次八卡对比实验的源码版本，不能用不断变化的 `main` 替代。
 - **实验依赖**：[MindIE-SD-1112 @ f3f467d10816f3959db5173558c9fe7a0a2d0239](https://gitcode.com/gcw_LqYBdzql/MindIE-SD-1112/commit/f3f467d10816f3959db5173558c9fe7a0a2d0239)，从该源码完整编译原生算子及 Torch 插件后安装。wheel 版本号为 `3.3.1`，相同版本号不代表相同源码。
 - [`patches/`](patches/)：针对上述 Omni 提交的适配补丁，按 [`series`](patches/series) 顺序应用。
-- [`originals/a13644b39/`](originals/a13644b39/)：用户提供的三个旧基线补丁，逐字节保留。不要将这组原文件与适配补丁混用；新版 SDK 分包路径需要适配版的额外接入。
-- [`SHA256SUMS`](SHA256SUMS)：上述六个补丁文件的校验值。
+- [`SHA256SUMS`](SHA256SUMS)：三个适配补丁文件的校验值。
 
 本仓库的三个适配补丁全部应用后，两个修改文件与八卡实验实际使用的源码逐字节一致。它们只修改 vLLM-Omni，不修改 MindIE-SD。
 
@@ -92,7 +91,7 @@ A 对 C 测缓冲复用与请求结束保留的合计效果；B 对 A 测预解�
 
 全部 24 次输出（含预热）MP4 SHA256 相同。以上是固定用例的小样本结果，不保证其他长度、参考素材或环境的收益，也不能证明长期连续请求无显存增长。
 
-发布前验证：适配补丁依序 `git apply --check` / `git apply` 通过，结果与实验源码逐字节一致，Python AST 解析通过；逆序撤销后恢复为固定提交的原始文件。旧补丁原文件校验一致。未将这些检查称为完整单元测试或 Ruff 检查。
+发布前验证：适配补丁依序 `git apply --check` / `git apply` 通过，结果与实验源码逐字节一致，Python AST 解析通过；逆序撤销后恢复为固定提交的原始文件。未将这些检查称为完整单元测试或 Ruff 检查。
 
 ## 撤销
 
